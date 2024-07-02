@@ -1827,35 +1827,35 @@ namespace Lib.Migrations
                             Id = 1,
                             Email = "instructor.one@example.com",
                             Name = "Instructor One",
-                            Phone = "1111111111"
+                            Phone = "1111111"
                         },
                         new
                         {
                             Id = 2,
                             Email = "instructor.two@example.com",
                             Name = "Instructor Two",
-                            Phone = "2222222222"
+                            Phone = "2222222"
                         },
                         new
                         {
                             Id = 3,
                             Email = "instructor.three@example.com",
                             Name = "Instructor Three",
-                            Phone = "3333333333"
+                            Phone = "3333333"
                         },
                         new
                         {
                             Id = 4,
                             Email = "instructor.four@example.com",
                             Name = "Instructor Four",
-                            Phone = "4444444444"
+                            Phone = "4444444"
                         },
                         new
                         {
                             Id = 5,
                             Email = "instructor.five@example.com",
                             Name = "Instructor Five",
-                            Phone = "5555555555"
+                            Phone = "5555555"
                         });
                 });
 
