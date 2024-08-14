@@ -5,11 +5,12 @@ using CommunityToolkit.Mvvm.Input;
 using Lib.Models;
 using Lib.Services;
 using Microsoft.EntityFrameworkCore;
+using ViewModels.Interfaces;
 using ViewModels.Services;
 
 namespace ViewModels.PageViewModels;
 
-public partial class DetailedCourseViewModel(ILocalDbCtxFactory factory, IAppService appService, INavigationService navService, ICourseService courseService) : ObservableObject
+public partial class DetailedCourseViewModel(ILocalDbCtxFactory factory, IAppService appService, INavigationService navService, ICourseService courseService) : ObservableObject, IRefreshable
 {
     [ObservableProperty]
     private int _id;

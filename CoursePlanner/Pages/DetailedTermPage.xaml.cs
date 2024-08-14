@@ -1,8 +1,9 @@
-﻿using ViewModels.PageViewModels;
+﻿using ViewModels.Interfaces;
+using ViewModels.PageViewModels;
 
 namespace CoursePlanner.Pages;
 
-public partial class DetailedTermPage
+public partial class DetailedTermPage : IRefreshablePage<DetailedTermViewModel>
 {
     public DetailedTermViewModel Model { get; set; }
 
@@ -15,9 +16,5 @@ public partial class DetailedTermPage
     }
 
 
-    protected override async void OnAppearing()
-    {
-        base.OnAppearing();
-        await Model.RefreshAsync();
-    }
+
 }

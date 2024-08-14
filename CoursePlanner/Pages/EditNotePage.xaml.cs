@@ -1,8 +1,9 @@
-﻿using ViewModels.PageViewModels;
+﻿using ViewModels.Interfaces;
+using ViewModels.PageViewModels;
 
 namespace CoursePlanner.Pages;
 
-public partial class EditNotePage : ContentPage
+public partial class EditNotePage : ContentPage, IRefreshablePage<EditNoteViewModel>
 {
     public EditNotePage(EditNoteViewModel model)
     {
@@ -14,9 +15,5 @@ public partial class EditNotePage : ContentPage
 
     public EditNoteViewModel Model { get; set; }
 
-    protected override async void OnAppearing()
-    {
-        base.OnAppearing();
-        await Model.RefreshAsync();
-    }
+
 }

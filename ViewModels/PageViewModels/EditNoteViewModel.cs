@@ -1,12 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.EntityFrameworkCore;
+using ViewModels.Interfaces;
 using ViewModels.Services;
 
 namespace ViewModels.PageViewModels;
 
 public partial class EditNoteViewModel(ILocalDbCtxFactory factory, INavigationService navService)
-    : ObservableObject
+    : ObservableObject, IRefreshable
 {
     [ObservableProperty]
     private int _id;

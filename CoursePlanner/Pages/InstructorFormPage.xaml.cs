@@ -1,8 +1,9 @@
-﻿using ViewModels.PageViewModels;
+﻿using ViewModels.Interfaces;
+using ViewModels.PageViewModels;
 
 namespace CoursePlanner.Pages;
 
-public partial class InstructorFormPage : ContentPage
+public partial class InstructorFormPage : ContentPage, IRefreshablePage<InstructorFormViewModel>
 {
     public InstructorFormPage(InstructorFormViewModel model)
     {
@@ -13,10 +14,4 @@ public partial class InstructorFormPage : ContentPage
     }
 
     public InstructorFormViewModel Model { get; set; }
-
-    protected override async void OnAppearing()
-    {
-        base.OnAppearing();
-        await Model.RefreshAsync();
-    }
 }

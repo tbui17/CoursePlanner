@@ -4,11 +4,12 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Lib.Models;
 using Microsoft.EntityFrameworkCore;
+using ViewModels.Interfaces;
 using ViewModels.Services;
 
 namespace ViewModels.PageViewModels;
 
-public partial class MainViewModel(IDbContextFactory<LocalDbCtx> factory, INavigationService navService, IAppService appService) : ObservableObject
+public partial class MainViewModel(IDbContextFactory<LocalDbCtx> factory, INavigationService navService, IAppService appService) : ObservableObject, IRefreshable
 {
     [ObservableProperty]
     private ObservableCollection<Term> _terms = [];
@@ -16,7 +17,7 @@ public partial class MainViewModel(IDbContextFactory<LocalDbCtx> factory, INavig
     [ObservableProperty]
     private Term? _selectedTerm;
 
-    public async Task Init()
+    public async Task RefreshAsync()
     {
         await using var db = await factory.CreateDbContextAsync();
         var res = await db
@@ -39,7 +40,7 @@ public partial class MainViewModel(IDbContextFactory<LocalDbCtx> factory, INavig
         await using var db = await factory.CreateDbContextAsync();
         db.Terms.Add(new Term { Name = name });
         await db.SaveChangesAsync();
-        await Init();
+        await RefreshAsync();
     }
 
     [RelayCommand]
@@ -66,6 +67,8 @@ public partial class MainViewModel(IDbContextFactory<LocalDbCtx> factory, INavig
         await Queryable.Where(db
                .Terms, x => x.Id == SelectedTerm.Id)
            .ExecuteDeleteAsync();
-        await Init();
+        await RefreshAsync();
     }
+
+
 }

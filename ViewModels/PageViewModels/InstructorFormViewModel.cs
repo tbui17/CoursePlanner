@@ -3,12 +3,13 @@ using CommunityToolkit.Mvvm.Input;
 using Lib.Exceptions;
 using Lib.Models;
 using Microsoft.EntityFrameworkCore;
+using ViewModels.Interfaces;
 using ViewModels.Services;
 
 namespace ViewModels.PageViewModels;
 
 public partial class InstructorFormViewModel(ILocalDbCtxFactory factory, INavigationService navService, IAppService appService)
-    : ObservableObject, IInstructorFormFields
+    : ObservableObject, IInstructorFormFields, IRefreshable
 {
 
     [ObservableProperty]

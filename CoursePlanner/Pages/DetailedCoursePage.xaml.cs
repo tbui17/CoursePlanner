@@ -1,8 +1,9 @@
-﻿using ViewModels.PageViewModels;
+﻿using ViewModels.Interfaces;
+using ViewModels.PageViewModels;
 
 namespace CoursePlanner.Pages;
 
-public partial class DetailedCoursePage
+public partial class DetailedCoursePage : IRefreshablePage<DetailedCourseViewModel>
 {
     public DetailedCourseViewModel Model { get; }
 
@@ -10,13 +11,8 @@ public partial class DetailedCoursePage
     {
         Model = model;
         InitializeComponent();
-        HideSoftInputOnTapped = true;
         BindingContext = model;
     }
 
-    protected override async void OnAppearing()
-    {
-        base.OnAppearing();
-        await Model.RefreshAsync();
-    }
+
 }

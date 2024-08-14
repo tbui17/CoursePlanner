@@ -1,10 +1,11 @@
 ﻿
 using Plugin.LocalNotification;
+using ViewModels.Interfaces;
 using ViewModels.PageViewModels;
 
 namespace CoursePlanner;
 
-public partial class MainPage : ContentPage
+public partial class MainPage : ContentPage, IRefreshablePage<MainViewModel>
 {
     public MainViewModel Model { get; set; }
 
@@ -18,7 +19,6 @@ public partial class MainPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await Model.Init();
 
         if (!await LocalNotificationCenter.Current.AreNotificationsEnabled())
         {

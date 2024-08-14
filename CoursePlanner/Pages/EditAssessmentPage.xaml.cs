@@ -1,8 +1,9 @@
-﻿using ViewModels.PageViewModels;
+﻿using ViewModels.Interfaces;
+using ViewModels.PageViewModels;
 
 namespace CoursePlanner.Pages;
 
-public partial class EditAssessmentPage : ContentPage
+public partial class EditAssessmentPage : ContentPage, IRefreshablePage<EditAssessmentViewModel>
 {
     public EditAssessmentPage(EditAssessmentViewModel model)
     {
@@ -12,11 +13,7 @@ public partial class EditAssessmentPage : ContentPage
         BindingContext = Model;
     }
 
-    protected override async void OnAppearing()
-    {
-        base.OnAppearing();
-        await Model.RefreshAsync();
-    }
+
 
     public EditAssessmentViewModel Model { get; set; }
 }

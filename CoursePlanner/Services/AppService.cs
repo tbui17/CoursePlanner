@@ -1,4 +1,5 @@
-﻿using CoursePlanner.Pages;
+﻿using System.Collections;
+using CoursePlanner.Pages;
 using Microsoft.Extensions.Logging;
 using ViewModels.Services;
 
@@ -53,23 +54,9 @@ public class AppService : IAppService, INavigationService
         await Navigation.PushAsync(page);
     }
 
-
     public async Task GoToMainPageAsync()
     {
         await Current.GoToAsync($"///{nameof(MainPage)}");
-    }
-
-    private static async Task GoToAsync<T>(IDictionary<string, object>? query = null) where T : ContentPage
-    {
-        var route = $"{typeof(T).Name}";
-        if (query is not null)
-        {
-            await Current.GoToAsync(route, query);
-        }
-        else
-        {
-            await Current.GoToAsync(route);
-        }
     }
 
     public async Task GoToDetailedTermPageAsync(int termId)

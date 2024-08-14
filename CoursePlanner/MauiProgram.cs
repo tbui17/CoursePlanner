@@ -7,6 +7,7 @@ using Lib.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Plugin.LocalNotification;
+using ViewModels.Interfaces;
 using ViewModels.PageViewModels;
 using ViewModels.Services;
 
@@ -41,18 +42,17 @@ public static class MauiProgram
                 ServiceLifetime.Transient
             )
            .AddDbContextFactory<LocalDbCtx>(lifetime: ServiceLifetime.Transient)
-           .AddSingleton<AppService>()
            .AddSingleton<INavigationService, AppService>()
            .AddSingleton<IAppService, AppService>()
            .AddSingleton<ILocalNotificationService, LocalNotificationService>()
-           .AddTransient<MainPage, MainViewModel>()
-           .AddTransient<DetailedTermPage, DetailedTermViewModel>()
-           .AddTransient<EditTermPage, EditTermViewModel>()
-           .AddTransient<DetailedCoursePage, DetailedCourseViewModel>()
-           .AddTransient<EditCoursePage, EditCourseViewModel>()
-           .AddTransient<InstructorFormPage, InstructorFormViewModel>()
-           .AddTransient<EditNotePage, EditNoteViewModel>()
-           .AddTransient<EditAssessmentPage, EditAssessmentViewModel>()
+           .AddTransientRefresh<MainPage, MainViewModel>()
+           .AddTransientRefresh<DetailedTermPage, DetailedTermViewModel>()
+           .AddTransientRefresh<EditTermPage, EditTermViewModel>()
+           .AddTransientRefresh<DetailedCoursePage, DetailedCourseViewModel>()
+           .AddTransientRefresh<EditCoursePage, EditCourseViewModel>()
+           .AddTransientRefresh<InstructorFormPage, InstructorFormViewModel>()
+           .AddTransientRefresh<EditNotePage, EditNoteViewModel>()
+           .AddTransientRefresh<EditAssessmentPage, EditAssessmentViewModel>()
            .AddTransient<DevPage>()
            .AddTransient<DbSetup>();
 
@@ -72,6 +72,31 @@ public static class MauiProgram
            .GetRequiredService<DbSetup>()
            .SetupDb();
 
+
         return app;
+    }
+}
+
+public static class ServiceCollectionExtensions
+{
+    public static IServiceCollection AddTransientRefresh<TPage, TViewModel>(this IServiceCollection services)
+        where TPage : Page, IRefreshablePage<TViewModel>
+        where TViewModel : class, IRefreshable
+
+    {
+        services.AddTransient<TViewModel>();
+        services.AddTransient<TPage>(x =>
+        {
+            var page = x.Activate<TPage>();
+            page.Appearing += async (_, _) => await page.Model.RefreshAsync();
+            return page;
+        });
+        return services;
+    }
+
+
+    public static T Activate<T>(this IServiceProvider provider)
+    {
+        return ActivatorUtilities.CreateInstance<T>(provider);
     }
 }
