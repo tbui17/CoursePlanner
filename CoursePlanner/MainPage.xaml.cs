@@ -20,5 +20,9 @@ public partial class MainPage : ContentPage
         base.OnAppearing();
         await Model.Init();
 
+        if (!await LocalNotificationCenter.Current.AreNotificationsEnabled())
+        {
+            await LocalNotificationCenter.Current.RequestNotificationPermission();
+        }
     }
 }
