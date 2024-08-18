@@ -1,4 +1,4 @@
-using ViewModels.PageViewModels;
+﻿using ViewModels.PageViewModels;
 
 namespace CoursePlanner.Pages;
 
@@ -15,4 +15,9 @@ public partial class DetailedTermPage
     }
 
 
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await Model.RefreshAsync();
+    }
 }
